@@ -9,7 +9,10 @@ let useSqlite = false;
 let sqliteDb = null;
 
 function initSqliteSync() {
-  const dbPath = path.join(__dirname, "..", "agriculturesupplychain.sqlite");
+  // On Vercel, only /tmp is writable; use local path in development
+  const dbPath = process.env.VERCEL
+    ? "/tmp/agriculturesupplychain.sqlite"
+    : path.join(__dirname, "..", "agriculturesupplychain.sqlite");
   sqliteDb = new sqlite3.Database(dbPath);
 
   const schemaPath = path.join(__dirname, "..", "sql", "schema.sql");
