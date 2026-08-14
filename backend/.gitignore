@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+.env.*
+
+# Database files
+*.sqlite
+*.db
+
+# Logs
+*.log
